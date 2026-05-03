@@ -1,10 +1,31 @@
 export type ViewId = 'live' | 'logs' | 'config';
 
-export interface LogEntry {
+export type CountResult = 'OK' | 'MISSING' | 'EXCESS';
+export type AppStatus = 'STOPPED' | 'COUNTING' | CountResult;
+
+export interface Log {
   id: string;
   timestamp: string;
-  setId: string;
-  expected: number;
-  actual: number;
-  result: 'OK' | 'MISSING' | 'EXCESS';
+  setId: number;
+  actualCount: number;
+  expectedCount: number;
+  result: CountResult;
+}
+
+export interface TrackedObject {
+  id: string;
+  x: number;
+  y: number;
+  size: number;
+  counted: boolean;
+}
+
+export interface AppState {
+  isRunning: boolean;
+  currentCount: number;
+  expectedCount: number;
+  currentSetId: number;
+  timeRemaining: number;
+  status: AppStatus;
+  logs: Log[];
 }

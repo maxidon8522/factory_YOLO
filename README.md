@@ -1,20 +1,22 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# CV Count Guard
 
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/922bbe14-5516-423d-aab3-999f98a317ef
+Factory CV count anomaly detection mock built with React, TypeScript, Vite, and Tailwind CSS.
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
+Prerequisite: Node.js
 
+```bash
+npm install
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Open the URL printed by Vite, usually `http://localhost:3000`.
+
+## Demo Behavior
+
+- Dashboard shows a camera-preview mock with a virtual count line.
+- Parts move through the preview and increment `current_count` once when crossing the line.
+- Each 5-second set is finalized against `expected_count = 5`.
+- The demo repeats planned counts: `5 -> OK`, `4 -> MISSING`, `6 -> EXCESS`, `5 -> OK`.
+- Logs are stored in memory only and are cleared by Reset.

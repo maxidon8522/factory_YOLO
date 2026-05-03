@@ -6,9 +6,11 @@ import { LogHistory } from './views/LogHistory';
 import { SystemConfig } from './views/SystemConfig';
 import { ViewId } from './types';
 import { AnimatePresence } from 'motion/react';
+import { useCountingSession } from './hooks/useCountingSession';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewId>('live');
+  const session = useCountingSession();
 
   return (
     <div className="flex bg-background h-screen overflow-hidden selection:bg-primary/30 selection:text-primary">
@@ -19,8 +21,14 @@ export default function App() {
         
         <main className="flex-1 overflow-y-auto">
           <AnimatePresence mode="wait">
-            {currentView === 'live' && <LiveMonitor key="live" />}
-            {currentView === 'logs' && <LogHistory key="logs" />}
+            {currentView === 'live' && (
+              <LiveMonitor
+                key="live"
+                session={session}
+                onViewLogs={() => setCurrentView('logs')}
+              />
+            )}
+            {currentView === 'logs' && <LogHistory key="logs" logs={session.state.logs} />}
             {currentView === 'config' && <SystemConfig key="config" />}
           </AnimatePresence>
         </main>

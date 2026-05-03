@@ -17,8 +17,8 @@ export function SystemConfig() {
 
       <div className="mb-8">
         <p className="text-on-surface-variant max-w-3xl">
-          Adjust operational parameters for the primary vision model. Disabled fields require elevated 
-          administrative privileges to modify.
+          Fixed mock parameters for the factory CV count validation demo. All values are disabled because
+          this build runs without a backend and keeps session data in memory only.
         </p>
       </div>
 
@@ -82,34 +82,26 @@ export function SystemConfig() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block font-bold text-xs tracking-widest text-on-surface-variant mb-2 uppercase">Camera Resolution</label>
-              <select className="w-full bg-surface-container-low border border-outline-variant px-4 py-3 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary appearance-none">
-                <option value="320x240">320 x 240</option>
-                <option value="640x480" selected>640 x 480</option>
-                <option value="1280x720">1280 x 720 (HD)</option>
-                <option value="1920x1080">1920 x 1080 (FHD)</option>
+              <select disabled value="640x480" className="w-full bg-surface-container-lowest border border-outline-variant px-4 py-3 text-on-surface-variant opacity-60 cursor-not-allowed focus:outline-none appearance-none">
+                <option value="640x480">640 x 480</option>
               </select>
             </div>
             <div>
               <label className="block font-bold text-xs tracking-widest text-on-surface-variant mb-2 uppercase">Detection Method</label>
-              <select className="w-full bg-surface-container-low border border-outline-variant px-4 py-3 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary appearance-none">
-                <option value="contour" selected>Contour Detection</option>
-                <option value="yolo">YOLOv8 Object Tracking</option>
-                <option value="haar">Haar Cascades</option>
+              <select disabled value="contour" className="w-full bg-surface-container-lowest border border-outline-variant px-4 py-3 text-on-surface-variant opacity-60 cursor-not-allowed focus:outline-none appearance-none">
+                <option value="contour">Contour Detection Mock</option>
               </select>
             </div>
             <div>
               <label className="block font-bold text-xs tracking-widest text-on-surface-variant mb-2 uppercase">Counting Method</label>
-              <select className="w-full bg-surface-container-low border border-outline-variant px-4 py-3 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary appearance-none">
-                <option value="line" selected>Virtual Line Crossing</option>
-                <option value="zone">Zone Occupancy</option>
+              <select disabled value="line" className="w-full bg-surface-container-lowest border border-outline-variant px-4 py-3 text-on-surface-variant opacity-60 cursor-not-allowed focus:outline-none appearance-none">
+                <option value="line">Virtual Line Crossing</option>
               </select>
             </div>
             <div>
               <label className="block font-bold text-xs tracking-widest text-on-surface-variant mb-2 uppercase">Data Persistence</label>
-              <select className="w-full bg-surface-container-low border border-outline-variant px-4 py-3 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary appearance-none">
-                <option value="memory" selected>In Memory Only</option>
-                <option value="local_db">Local SQLite</option>
-                <option value="cloud_sync">Cloud Sync (Buffered)</option>
+              <select disabled value="memory" className="w-full bg-surface-container-lowest border border-outline-variant px-4 py-3 text-on-surface-variant opacity-60 cursor-not-allowed focus:outline-none appearance-none">
+                <option value="memory">In Memory Only</option>
               </select>
             </div>
           </div>
@@ -117,10 +109,10 @@ export function SystemConfig() {
 
         {/* Actions */}
         <div className="flex items-center justify-end gap-4 pt-6 border-t border-outline-variant">
-          <button type="button" className="px-6 py-3 border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors font-bold text-xs uppercase tracking-widest">
+          <button type="button" disabled className="px-6 py-3 border border-outline-variant text-on-surface-variant opacity-60 cursor-not-allowed font-bold text-xs uppercase tracking-widest">
             Discard Changes
           </button>
-          <button type="button" className="px-6 py-3 bg-primary text-on-primary-fixed hover:bg-primary-fixed transition-colors font-bold text-xs uppercase tracking-widest flex items-center gap-2 shadow-[0_0_15px_rgba(76,215,246,0.15)] hover:shadow-[0_0_20px_rgba(76,215,246,0.25)]">
+          <button type="button" disabled className="px-6 py-3 bg-primary/40 text-on-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2 opacity-60 cursor-not-allowed">
             <Save className="w-[18px] h-[18px]" />
             Save Settings
           </button>

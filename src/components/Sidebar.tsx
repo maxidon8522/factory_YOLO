@@ -10,9 +10,9 @@ interface SidebarProps {
 
 export function Sidebar({ currentView, onViewChange }: SidebarProps) {
   const navItems = [
-    { id: 'live', label: 'Live Monitor', icon: Video },
-    { id: 'logs', label: 'Log History', icon: History },
-    { id: 'config', label: 'System Config', icon: Sliders },
+    { id: 'live', label: 'Dashboard', icon: Video },
+    { id: 'logs', label: 'Logs', icon: History },
+    { id: 'config', label: 'Settings', icon: Sliders },
   ] as const;
 
   const footerItems = [
